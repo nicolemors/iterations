@@ -1,0 +1,15 @@
+.intro {
+  padding: 4.5rem var(--gutter) 0;
+  text-align: center;
+}
+
+.line {
+  max-width: 632px;
+  margin: 0.25rem auto 0;
+}
+
+@media (max-width: 760px) {
+  .intro {
+    padding-top: 3rem;
+  }
+}

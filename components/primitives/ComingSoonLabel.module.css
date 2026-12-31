@@ -1,0 +1,13 @@
+/* The hand-drawn ribbon (380×165, black ink on transparent). At 150px wide
+   its handwriting reads comfortably; smaller and the letters blur together. */
+.label {
+  display: block;
+  width: 150px;
+  max-width: none;
+  height: auto;
+}
+
+/* White ink on a dark band. */
+.onDark {
+  filter: invert(1);
+}

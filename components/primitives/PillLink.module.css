@@ -1,0 +1,19 @@
+.pill {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--color-coral);
+  color: var(--color-white);
+  font-family: var(--font-sans);
+  font-size: var(--text-link-size);
+  line-height: var(--text-link-line);
+  font-weight: var(--text-link-weight);
+  text-decoration: none;
+  padding: 0.75em 1.6em;
+  border-radius: 8px;
+  transition: background-color 0.15s ease;
+}
+
+.pill:hover {
+  background: #e85659;
+}

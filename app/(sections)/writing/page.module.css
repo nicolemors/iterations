@@ -1,0 +1,102 @@
+/* Figma 565:2636. The frame annotates a screenshot taken 1467px wide and
+   shrunk to 1438, so its coordinates are scaled back up by 1.02 here. */
+
+.sheet {
+  --card-pad: clamp(1.25rem, 6vw, 85px);
+  --list-pad-top: clamp(2.5rem, 5vw, 3.5rem);
+  --column: 600px;
+  position: relative; /* anchors the clip */
+  width: min(100% - 2 * var(--gutter), var(--column) + 2 * var(--card-pad));
+  margin: 44px auto 14px;
+  padding: 28px var(--card-pad) 0;
+  /* Figma: dust at 16% over white */
+  background: color-mix(in srgb, var(--color-dust) 16%, var(--color-white));
+}
+
+/* The intro line keeps its own 632px measure, so it may run into the padding. */
+.sheet .intro {
+  padding: 0;
+  margin-inline: calc(-1 * var(--card-pad));
+}
+
+.list {
+  position: relative; /* anchors the flag */
+  padding: var(--list-pad-top) 0 66px;
+  /* The rules may run on into the sheet's right padding, as drawn. */
+  --rule-overhang: calc(var(--card-pad) - 2px);
+}
+
+.items {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.empty {
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+/* ---------- Drawings ---------- */
+
+.clip,
+.art {
+  position: absolute;
+  display: block;
+  max-width: none;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Clipped over the sheet's top-left corner. Both drawings are at their own size. */
+.clip {
+  left: 41px;
+  top: 23px;
+  translate: -50% -50%;
+  rotate: 104.91deg;
+}
+
+/* Over the sheet's right edge, level with the first row. */
+.flag {
+  left: calc(100% + var(--card-pad) - 19px);
+  top: calc(var(--list-pad-top) + 46px);
+  translate: -50% -50%;
+  rotate: 9.01deg;
+}
+
+/* On the footer's top edge (SiteContent's footerEdge strip): books and pen
+   out to the left of the column, Gary at the right. Each is placed by the
+   centre of its base, clamped to stay inside the viewport. */
+.books,
+.gary {
+  translate: -50% -100%;
+  transform-origin: 50% 100%;
+}
+
+.books {
+  width: 144px;
+  left: max(80px, 50% - 522px);
+  top: 19px;
+  rotate: -7.07deg;
+}
+
+.pen {
+  width: 121px;
+  left: calc(max(80px, 50% - 522px) + 146px);
+  top: -3.5px;
+  translate: -50% -50%;
+  rotate: 180deg; /* nib to the right */
+}
+
+.gary {
+  width: 115px;
+  left: min(100% - 66px, 50% + 472px);
+  top: 26px;
+}
+
+/* Below this there's no room beside the column, so only the clip stays. */
+@media (max-width: 959px) {
+  .art {
+    display: none;
+  }
+}

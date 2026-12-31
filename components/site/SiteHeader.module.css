@@ -1,0 +1,107 @@
+.header {
+  background: var(--color-green);
+  color: var(--color-white);
+  padding: 0 var(--gutter);
+}
+
+.inner {
+  /* Same edges as the homepage hero's top row, so the logo sits where
+     "Chapter 00 · Intro" does and the nav lines up across pages. */
+  max-width: calc(var(--layout-max-width) - 2 * var(--gutter));
+  min-height: 104px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  padding: 0.75rem 0 1rem;
+}
+
+.brand {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.5rem;
+  color: inherit;
+  text-decoration: none;
+}
+
+.eyebrow {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: 0.86375rem; /* 13.82px */
+  line-height: 1.2;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+}
+
+.wordmark {
+  width: 321px;
+  height: auto;
+  display: block;
+}
+
+/* ---- Centered variant (Work page): wordmark, vines, then the nav beneath. ---- */
+
+.centered .inner {
+  flex-direction: column;
+  justify-content: center;
+  gap: 1.25rem;
+  min-height: 172px;
+  padding: 3rem 0 1.5rem; /* clear of the left vine's top leaf */
+}
+
+/* Nav centred under the wordmark, spaced wider than the bar's. */
+.centered .nav {
+  --nav-justify: center;
+  --nav-gap: 3.25rem;
+}
+
+.centered .brand {
+  position: relative; /* anchors the vine */
+}
+
+/* Two vines framing the mark (same drawing, both growing in on load).
+   Positions are relative to the brand box: the 321px wordmark, with
+   "Iterations of" above it. */
+.vine {
+  position: absolute;
+  width: 153px;
+  aspect-ratio: 414 / 163;
+  pointer-events: none;
+}
+
+/* Upper left, leaves fanning out to the left, stem trailing in toward "Iterations of". */
+.vineLeft {
+  left: -75px;
+  top: -37px;
+}
+
+/* Lower right, the drawing turned round: stem starting under the "s" of "Mors", climbing right. */
+.vineRight {
+  left: 290px;
+  top: 50px;
+  rotate: 174deg;
+}
+
+@media (max-width: 760px) {
+  .centered .inner {
+    min-height: 132px;
+  }
+  .vine {
+    display: none;
+  }
+}
+
+@media (max-width: 760px) {
+  .inner {
+    flex-direction: column;
+    padding: 1.25rem 0;
+  }
+  .wordmark {
+    width: min(260px, 100%);
+  }
+  .nav {
+    --nav-justify: center;
+  }
+}

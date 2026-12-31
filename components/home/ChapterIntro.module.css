@@ -1,0 +1,89 @@
+.hero {
+  position: relative; /* anchors the book shelf doodle */
+  background: var(--color-green);
+  color: var(--color-white);
+  padding: clamp(1.5rem, 3vw, 2.25rem) var(--gutter) clamp(3rem, 7vw, 5.5rem);
+}
+
+/* Extra room above the phone that ChapterNow pulls up into this band. */
+@media (min-width: 901px) {
+  .hero {
+    padding-bottom: calc(clamp(3rem, 7vw, 5.5rem) + 5.5rem);
+  }
+}
+
+.topRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  flex-wrap: wrap;
+  max-width: calc(var(--layout-max-width) - 2 * var(--gutter));
+  margin: 0 auto clamp(2rem, 6vw, 4.5rem);
+}
+
+
+.mark {
+  text-align: center;
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+}
+
+.eyebrow {
+  font-family: var(--font-serif);
+  font-weight: 700;
+  font-size: clamp(1rem, 0.8rem + 1vw, 1.3rem);
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  /* Shrink-wrapped, like the header's, so it morphs into it without stretching. */
+  width: fit-content;
+  margin-inline: auto;
+}
+
+.wordmark {
+  width: min(100%, 460px);
+  height: auto;
+  margin: 0.5rem auto 0;
+  display: block;
+}
+
+.vine {
+  width: min(55%, 210px);
+  aspect-ratio: 414 / 163;
+  margin: 0.5rem auto 0;
+  display: block;
+}
+
+.copy {
+  max-width: var(--content-max-width);
+  margin: clamp(2rem, 5vw, 3.5rem) auto 0;
+  text-align: center;
+}
+
+.quote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--text-quote-weight);
+  font-size: clamp(1.4rem, 1.1rem + 1.6vw, var(--text-quote-size));
+  line-height: 1.25;
+  margin: 0 0 0.9em;
+}
+
+.body {
+  font-family: var(--font-serif);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+  color: rgba(255, 255, 255, 0.92);
+}
+
+@media (max-width: 760px) {
+  .topRow {
+    flex-direction: column-reverse;
+    justify-content: center;
+    text-align: center;
+  }
+  .nav {
+    --nav-justify: center;
+    --nav-gap: 1.25rem;
+  }
+}

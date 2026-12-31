@@ -1,0 +1,398 @@
+/* Work page — Figma 501:18047.
+
+   Desktop follows the frame's layout grid: 12 columns, 20px gutters, no
+   outer margin, stretched across a 1440px max width (columns are 101.67px
+   at 1440). Columns are numbered 0–11 below; CSS grid lines are 1–13, so
+   column N starts on line N + 1. Everything snaps to the same edges:
+     col 1   left edge of every chapter head, project and image
+     col 3   copy beside a two-column image (left side)
+     col 6/8 right-side image / copy in Chapter 02
+     col 7   Sequoia
+     col 10  right edge of Sequoia, Ch02 copy, the monstera, the potted plant
+   Project entries use subgrid, so image and copy land on column lines too.
+   Below 1100px the columns get too narrow, and it falls back to one
+   stacked column. */
+
+.chapter {
+  /* The page wrapper is a flex column, where auto margins would otherwise
+     shrink a section to its content's width. */
+  width: 100%;
+  max-width: 1440px;
+  margin: 0 auto;
+  padding: 0 var(--gutter);
+}
+
+.grid12 {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.empty {
+  text-align: center;
+  padding: 3rem var(--gutter) 0;
+}
+
+/* ---- Chapter heads ---- */
+
+.dek {
+  margin-top: 0.5rem;
+  max-width: 588px;
+}
+
+.dekItalic {
+  font-style: italic;
+}
+
+.centeredHead {
+  text-align: center;
+}
+.centeredHead .dek {
+  max-width: 712px;
+  margin-inline: auto;
+}
+
+/* ---- Placeholder plant drawings (Figma's stand-ins until final art) ---- */
+
+.plant {
+  display: none;
+  height: auto;
+  pointer-events: none;
+}
+
+/* Two copies of one drawing, split at --edge: black line work above (on the
+   page), white below (over the dark band). */
+.plantOnBand {
+  position: relative;
+}
+.plantOnBand img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.plantOnBand img:first-child {
+  clip-path: inset(0 0 calc(100% - var(--edge)) 0);
+}
+.plantOnBand img:last-child {
+  position: absolute;
+  inset: 0;
+  clip-path: inset(var(--edge) 0 0 0);
+  filter: brightness(0) invert(1);
+}
+
+/* ---- Chapter 01 · Systems ---- */
+
+.systems {
+  margin-top: 4rem;
+  row-gap: 3.5rem;
+}
+
+.systems .sequoia {
+  max-width: 640px;
+}
+
+/* ---- Chapter 02 · Products ---- */
+
+.products {
+  position: relative; /* anchors the books doodle */
+  margin-top: 5rem;
+}
+
+/* Animated books (a looping GIF), centred above the chapter head in the
+   room .products leaves for them; 113px tall like Figma's placeholder,
+   38px clear of "Chapter 02 · Products". Only beside the desktop grid. */
+.books {
+  display: none;
+  position: absolute;
+  top: 0;
+  left: calc(50% - 64.5px);
+  width: 129px;
+  pointer-events: none;
+}
+.books img {
+  width: 100%;
+  height: auto;
+}
+
+@media (min-width: 1100px) {
+  .books {
+    display: block;
+  }
+}
+
+.productsGrid {
+  margin-top: 3.5rem;
+  row-gap: 4rem;
+}
+
+.noteAnchor {
+  position: relative;
+}
+
+/* Only beside the two-column layout, where there's a margin to write in. */
+.noteAnchor .atAiNote {
+  display: none;
+}
+
+/* ---- Chapter 03 · Community ---- */
+
+.community {
+  position: relative; /* anchors the plants and the shelf */
+  margin-top: 5rem;
+  background: var(--color-black);
+  color: var(--color-white);
+  padding: 4.5rem var(--gutter) 5rem;
+}
+
+.communityInner {
+  max-width: 1440px;
+  margin: 0 auto;
+}
+
+.communityInner .aiPortland {
+  margin-top: 3.5rem;
+  grid-template-columns: minmax(0, 1fr);
+  max-width: 640px;
+}
+
+.atShelf {
+  right: var(--gutter);
+  bottom: 0;
+}
+
+/* ---- Chapter 04 · Earlier ---- */
+
+.earlier {
+  margin-top: 5rem;
+  align-items: start;
+}
+
+.segmentBuilder {
+  margin-top: 3rem;
+  max-width: 400px;
+}
+
+/* ================= Desktop: the 12-column grid ================= */
+
+@media (min-width: 1100px) {
+  .chapter,
+  .community {
+    padding-inline: 0;
+  }
+
+  .grid12 {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: 20px;
+  }
+
+  /* A project laid out image | copy on the column grid: image across the
+     first two columns of its span, copy across the rest. */
+  .grid12 .besideOnGrid {
+    display: grid;
+    grid-template-columns: subgrid;
+    column-gap: 20px;
+  }
+  .grid12 .besideOnGrid > :first-child {
+    grid-column: 1 / 3;
+  }
+  .grid12 .besideOnGrid > :last-child {
+    grid-column: 3 / -1;
+  }
+
+  /* Left half: cols 1–5. Right half: cols 6–10. */
+  .left {
+    grid-column: 2 / 7;
+  }
+  .right {
+    grid-column: 7 / 12;
+  }
+
+  .plant {
+    display: block;
+  }
+
+  /* ---- Ch01: Sequoia in cols 1–4, head + My Driveway in cols 6–10.
+     Rows: 1 Sequoia's image (head centred beside it), 2 the gap under it,
+     then one row each for eyebrow, title and body (intro + lede). Both
+     entries' copy sits on those shared rows (nested subgrids), so titles and
+     intros line up across the columns even when one eyebrow wraps and the
+     other doesn't. The shorter eyebrow sits at the bottom of its row, right
+     above its title. */
+  .systems {
+    margin-top: 5.5rem;
+    grid-template-rows: auto 1.8rem repeat(3, auto);
+    row-gap: 0;
+  }
+  .systemsHead {
+    grid-row: 1;
+    align-self: center;
+  }
+  .systems .sequoia {
+    grid-column: 2 / 6;
+    grid-row: 1 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    max-width: none;
+  }
+  .systems .sequoia > :last-child {
+    grid-row: 3 / -1;
+  }
+  .systems .myDriveway {
+    grid-row: 3 / -1;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+  }
+  .systems .myDriveway > :first-child {
+    grid-row: 1 / -1;
+    align-self: start;
+  }
+  .systems .myDriveway > :last-child {
+    grid-row: 1 / -1;
+  }
+  .systems .sequoia > :last-child,
+  .systems .myDriveway > :last-child {
+    display: grid;
+    grid-template-rows: subgrid;
+    row-gap: 0;
+    align-content: start;
+  }
+  .systems .sequoia > :last-child > :first-child,
+  .systems .myDriveway > :last-child > :first-child {
+    align-self: end;
+  }
+
+  /* ---- Ch02 ---- */
+  .products {
+    margin-top: 5rem; /* breathing room between Ch01's projects and the books */
+    padding-top: 139px; /* room for the books: 113px + 38px to the chapter label, as in Figma */
+  }
+  .productsGrid {
+    margin-top: 5.5rem;
+    row-gap: 6rem;
+    align-items: start;
+  }
+  .centeredHead {
+    grid-column: 1 / -1;
+  }
+  /* The note's wrapper carries the column span; the entry inside fills it. */
+  .noteAnchor {
+    display: grid;
+    grid-template-columns: subgrid;
+  }
+  .noteAnchor > article {
+    grid-column: 1 / -1;
+  }
+  /* In the margin above "Search the way you think", centred about 60px past the column-1 line. */
+  .noteAnchor .atAiNote {
+    display: block;
+    left: 60px;
+    top: -3.5rem;
+    font-size: 35px; /* Figma sets this note in Reenie Beanie 35/32 directly */
+    line-height: 32px;
+    rotate: -7.11deg;
+  }
+
+  /* ---- Ch03 ---- */
+  .community {
+    /* Column maths for the absolutely placed drawings, against the band's full width. */
+    --W: min(100%, 1440px);
+    --col: calc((var(--W) - 220px) / 12);
+    --x0: calc((100% - var(--W)) / 2);
+    margin-top: 14rem; /* clear of the potted plant, which rises about 195px above the band */
+    padding-block: 7rem 8.5rem;
+  }
+  /* Image across cols 1–5, copy across cols 6–8. */
+  .communityInner .aiPortland {
+    grid-column: 2 / 10;
+    grid-template-columns: subgrid;
+    column-gap: 20px;
+    max-width: none;
+    margin-top: 12rem; /* clear of the hanging plant */
+  }
+  .communityInner .aiPortland > :first-child {
+    grid-column: 1 / 6;
+  }
+  .communityInner .aiPortland > :last-child {
+    grid-column: 6 / -1;
+  }
+
+  /* Cols 9–10, the pot standing on the band's top edge, its lower leaves
+     hanging over into the band (see PlantOnBand): stood on the edge, then
+     lowered by the part of the drawing below the pot's base. (A transform,
+     because its percentages are of the plant's own height.) */
+  .plantPotted {
+    position: absolute;
+    left: calc(var(--x0) + 9 * (var(--col) + 20px));
+    width: calc(2 * var(--col) + 20px);
+    bottom: 100%;
+    translate: 0 calc(100% - var(--edge));
+  }
+  /* Hangs in from col 0 at the page edge, hook on the band's top edge. */
+  .plantHanging {
+    position: absolute;
+    left: var(--x0);
+    width: 315px;
+    top: 0;
+    /* The drawing is black line work; turned white to read on the dark band. */
+    filter: brightness(0) invert(1);
+  }
+  /* Starting on the col-9 line, resting on the band's bottom edge. */
+  .atShelf {
+    right: auto;
+    left: calc(var(--x0) + 9 * (var(--col) + 20px));
+  }
+
+  /* ---- Ch04: head (cols 1–5) and Segment Builder (cols 1–7); the big plant in cols 8–11. ---- */
+  .earlier {
+    margin-top: 8rem;
+  }
+  .earlierHead {
+    grid-row: 1;
+  }
+  /* Image in cols 1–3, with the eyebrow and title beside it (cols 4–7,
+     centred on the image) and the intro and lede beneath it (cols 1–5).
+     The entry's copy wrapper steps aside (display: contents) so its three
+     parts can sit on this grid. */
+  .grid12 .segmentBuilder {
+    grid-column: 2 / 9;
+    grid-row: 2;
+    margin-top: 3.5rem;
+    max-width: none;
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-template-rows: auto auto auto;
+    column-gap: 20px;
+    row-gap: 0;
+  }
+  .segmentBuilder > :first-child {
+    grid-column: 1 / 4;
+    grid-row: 1 / 3;
+  }
+  .segmentBuilder > :last-child {
+    display: contents;
+  }
+  .segmentBuilder > :last-child > :nth-child(1) {
+    grid-column: 4 / -1;
+    grid-row: 1;
+    align-self: end;
+  }
+  .segmentBuilder > :last-child > :nth-child(2) {
+    grid-column: 4 / -1;
+    grid-row: 2;
+    align-self: start;
+  }
+  .segmentBuilder > :last-child > :nth-child(3) {
+    grid-column: 1 / 6;
+    grid-row: 3;
+    margin-top: 1.8rem;
+  }
+  /* The big plant stands on the pink footer: bottom of the section, then
+     dropped through the footer's top spacing, plus the 0.7% of the drawing
+     below its pot. (Only the page's empty footer spacing is overlapped.) */
+  .plantMonstera {
+    grid-column: 9 / 13; /* cols 8–11, out to the page's right edge */
+    grid-row: 1 / span 2;
+    width: 100%;
+    align-self: end;
+    translate: 0 calc(var(--footer-gap) + 0.7%);
+  }
+}

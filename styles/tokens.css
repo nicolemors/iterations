@@ -1,0 +1,103 @@
+/* ============================================================
+   Design tokens — transcribed 1:1 from Figma ("Iterations Part 2",
+   node 196:220). No interpretation, no substitution. Only the
+   homepage frame has been inspected so far — these are the complete
+   token set it uses; --color-dust is defined in Figma but unused on
+   this frame, kept here for when other frames arrive.
+   ============================================================ */
+
+:root {
+  /* ---- Color ---- */
+  --color-green: #143f2f;
+  --color-black: #171717;
+  --color-white: #ffffff;
+  --color-pink: #fbb8b9;
+  --color-pink-accent: #f97cc0;
+  --color-coral: #fb6d70;
+  --color-dust: #c08b7c;
+
+  /* Not Figma-sourced: case study band backgrounds. */
+  --gradient-green: linear-gradient(160deg, #2a6b52 0%, var(--color-green) 70%);
+  --gradient-pink: linear-gradient(160deg, var(--color-pink) 20%, var(--color-pink-accent) 100%);
+
+  /* ---- Font families ----
+     Wired to next/font/google's generated CSS variables in app/layout.tsx —
+     referenced here, not redefined, so font choice lives in exactly one place. */
+  --font-serif: var(--font-source-serif-pro), Georgia, "Times New Roman", serif;
+  --font-sans: var(--font-source-sans-pro), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  /* Margin notes. Reenie Beanie runs small, so sizes are ~1.6x Figma Hand's to match its width. */
+  --font-hand: var(--font-reenie-beanie), "Bradley Hand", cursive;
+
+  /* ---- Text styles ----
+     Figma's reported letter-spacing is a percentage of font-size (confirmed
+     by cross-checking the raw generated CSS against two different sizes),
+     so every tracking value below is expressed directly in em. */
+
+  /* Heading/Chapter — the numbered "CHAPTER 0X · NAME" eyebrow label */
+  --text-chapter-size: 1rem;        /* 16px */
+  --text-chapter-line: 1.375rem;    /* 22px */
+  --text-chapter-tracking: 0.12em;  /* Figma: 12 -> 12% of 16px */
+  --text-chapter-weight: 600;
+
+  /* Heading/Section — e.g. "Lithia & Driveway" */
+  --text-section-size: 3.5rem;      /* 56px */
+  --text-section-line: 3.625rem;    /* 58px */
+  --text-section-tracking: -0.01em; /* Figma: -1 -> -1% */
+  --text-section-weight: 600;
+
+  /* Heading/Project — e.g. "Search the way you think" */
+  --text-project-size: 2.5rem;      /* 40px */
+  --text-project-line: 2.6875rem;   /* 43px */
+  --text-project-tracking: -0.01em;
+  --text-project-weight: 600;
+
+  /* Text/Quote — the italic hero pull-quote */
+  --text-quote-size: 2rem;          /* 32px */
+  --text-quote-line: 2.5rem;        /* 40px */
+  --text-quote-weight: 400;
+
+  /* Text/Dek — one-line hook under a project heading */
+  --text-dek-size: 1.625rem;        /* 26px */
+  --text-dek-line: 2.125rem;        /* 34px */
+  --text-dek-weight: 600;
+
+  /* Text/Body — paragraph copy */
+  --text-body-size: 1.125rem;       /* 18px */
+  --text-body-line: 1.75rem;        /* 28px */
+  --text-body-weight: 400;
+
+  /* Text/Large — e.g. "Even if the robots are taking it over." */
+  --text-large-size: 1.3125rem;     /* 21px */
+  --text-large-line: 2rem;          /* 32px */
+  --text-large-weight: 400;
+
+  /* Utility/Link */
+  --text-link-size: 1rem;           /* 16px */
+  --text-link-line: 1.375rem;       /* 22px */
+  --text-link-weight: 600;
+
+  /* ---- Effects ---- */
+  --shadow-browser-mockup: 0 15.368px 30.735px rgba(0, 0, 0, 0.16);
+  --shadow-phone-mockup: 0 2.5px 3.76px rgba(0, 0, 0, 0.05), 0 15px 15px rgba(0, 0, 0, 0.08);
+  --shadow-screenshot-inner: 0 0 2px rgba(0, 0, 0, 0.05);
+
+  /* ---- Layout ----
+     Not Figma-sourced (the inspected frame is a single 1440px desktop
+     layout) — pragmatic breakpoints for a responsible mobile adaptation
+     until a mobile frame exists to source these from. CSS custom properties
+     aren't usable inside @media conditions, so these are reference values;
+     the literal px numbers are repeated in each component's media queries. */
+  --bp-sm: 480px;
+  --bp-md: 768px;
+  --bp-lg: 1024px;
+  --bp-xl: 1280px;
+
+  --content-max-width: 720px; /* single reading column */
+  --gutter: clamp(1.25rem, 4vw, 3rem);
+  /* Space between a page's last section and the pink footer. */
+  --footer-gap: clamp(3.5rem, 8vw, 6rem);
+  /* Multi-column layouts. Includes gutters, for elements that pad themselves;
+     a parent that already has gutter padding subtracts them (see ClosingCta). */
+  --layout-max-width: calc(1040px + 2 * var(--gutter));
+  --three-up-gap: clamp(2.5rem, 5vw, 5rem);
+}

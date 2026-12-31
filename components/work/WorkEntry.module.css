@@ -1,0 +1,178 @@
+.entry {
+  position: relative; /* bounds the stretched title link */
+  color: var(--color-black);
+}
+
+.onDark {
+  color: var(--color-white);
+}
+
+/* ---- Layouts ---- */
+
+.beside {
+  display: grid;
+  grid-template-columns: var(--entry-image-width) minmax(0, 363px);
+  gap: 1.875rem; /* Figma: 29–30px between image and copy */
+  align-items: start;
+}
+
+.stacked {
+  display: grid;
+  grid-template-rows: auto auto;
+  row-gap: 1.8rem;
+  align-content: start;
+}
+
+/* ---- Image frame ----
+   Same treatment as the case-study bands: the screenshot sits inset on a
+   brand gradient, whole image visible. */
+
+.frame {
+  aspect-ratio: var(--entry-image-aspect);
+  border-radius: 8px; /* same as the case-study images and About portrait */
+  padding: clamp(1rem, 2vw, 1.5rem);
+  overflow: hidden;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.25s ease;
+}
+
+.pink {
+  background: var(--gradient-pink);
+}
+
+.green {
+  background: var(--gradient-green);
+}
+
+/* A video or finished card brings its own background: no gradient, no inset. */
+.frameVideo {
+  padding: 0;
+}
+.frameVideo img {
+  object-fit: cover;
+}
+
+.video {
+  width: 100%;
+  height: 100%;
+  max-width: none !important; /* LoopingVideo caps at its intrinsic width; the frame sets the size here */
+  object-fit: cover;
+  display: block;
+}
+
+.frame img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+/* The browser-window thumbnail: the window brings its own card, corners and shadow. */
+.browserFrame {
+  align-self: start;
+  transition: transform 0.25s ease;
+}
+
+.entry:hover .frame,
+.entry:hover .browserFrame {
+  transform: translateY(-3px);
+}
+
+/* Coming Soon: the card stays put (it isn't a link), and its label sits on
+   its own line above the eyebrow. */
+.comingSoon:hover .frame,
+.comingSoon:hover .browserFrame {
+  transform: none;
+}
+
+/* The "Coming Soon!" sticker: under the title on narrow screens, and stuck
+   to the top-right of the name, tilted like an annotation, once there's
+   room beside it. Either way it takes no space from the layout. */
+.soonAnchor {
+  position: relative;
+}
+
+.soon {
+  margin-top: 0.5rem;
+  rotate: -4deg;
+}
+
+@media (min-width: 1100px) {
+  .soon {
+    position: absolute;
+    left: calc(100% + 0.35rem);
+    bottom: 55%;
+    margin: 0;
+    rotate: 8deg;
+    pointer-events: none;
+  }
+}
+
+/* ---- Copy ---- */
+
+.eyebrow {
+  font-family: var(--font-sans);
+  font-size: var(--text-chapter-size);
+  line-height: var(--text-chapter-line);
+  letter-spacing: var(--text-chapter-tracking);
+  font-weight: var(--text-chapter-weight);
+  text-transform: uppercase;
+}
+
+.title {
+  margin-top: 0.5em;
+}
+
+.link {
+  color: inherit;
+  text-decoration: none;
+  transition: color 0.15s ease;
+}
+
+/* Stretched over the whole entry — the image is part of the target. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.entry:hover .link {
+  color: var(--color-coral);
+}
+
+.link:focus-visible {
+  outline: none;
+}
+.link:focus-visible::after {
+  outline: 2px solid var(--color-coral);
+  outline-offset: 6px;
+}
+
+.intro {
+  margin-top: 0.75rem;
+}
+
+.lede {
+  margin-top: 1rem;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .entry:hover .frame,
+  .entry:hover .browserFrame {
+    transform: none;
+  }
+}
+
+/* Too narrow for image + copy side by side: stack, image capped so it
+   stays prominent without filling the screen. */
+@media (max-width: 600px) {
+  .beside {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+  .beside .frame,
+  .beside .browserFrame {
+    width: min(100%, 320px);
+  }
+}

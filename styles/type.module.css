@@ -1,0 +1,66 @@
+/* Shared text-style classes — Figma's named type styles, applied directly to
+   plain semantic tags (h2, p, blockquote) rather than wrapped in a React
+   <Heading> component. Color is deliberately NOT set here (each chapter sits
+   on a different background), only font mechanics. */
+
+.headingSection {
+  font-family: var(--font-serif);
+  font-weight: var(--text-section-weight);
+  font-size: clamp(2rem, 1.5rem + 3vw, var(--text-section-size));
+  line-height: calc(58 / 56); /* Figma 56/58, kept proportional as the size scales down */
+  letter-spacing: var(--text-section-tracking);
+}
+
+.headingProject {
+  font-family: var(--font-serif);
+  font-weight: var(--text-project-weight);
+  font-size: clamp(1.75rem, 1.3rem + 2.2vw, var(--text-project-size));
+  line-height: calc(43 / 40); /* Figma 40/43 */
+  letter-spacing: var(--text-project-tracking);
+}
+
+/* Heading/Chapter — also used for every small uppercase eyebrow/label. */
+.headingChapter {
+  font-family: var(--font-sans);
+  font-weight: var(--text-chapter-weight);
+  font-size: var(--text-chapter-size);
+  line-height: var(--text-chapter-line);
+  letter-spacing: var(--text-chapter-tracking);
+  text-transform: uppercase;
+}
+
+.textQuote {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: var(--text-quote-weight);
+  font-size: clamp(1.4rem, 1.1rem + 1.6vw, var(--text-quote-size));
+  line-height: 1.25;
+}
+
+.textDek {
+  font-family: var(--font-serif);
+  font-weight: var(--text-dek-weight);
+  font-size: var(--text-dek-size);
+  line-height: var(--text-dek-line);
+}
+
+.textBody {
+  font-family: var(--font-serif);
+  font-weight: var(--text-body-weight);
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}
+
+.textLarge {
+  font-family: var(--font-serif);
+  font-weight: var(--text-large-weight);
+  font-size: var(--text-large-size);
+  line-height: var(--text-large-line);
+}
+
+.utilityLink {
+  font-family: var(--font-sans);
+  font-weight: var(--text-link-weight);
+  font-size: var(--text-link-size);
+  line-height: var(--text-link-line);
+}

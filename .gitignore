@@ -39,3 +39,25 @@ yarn-error.log*
 # typescript
 *.tsbuildinfo
 next-env.d.ts
+
+# Source uploads and drafts no page uses (originals the site serves smaller
+# copies or crops of, earlier drafts, placeholders). Kept locally, never
+# deployed: anything in public/ is downloadable by anyone.
+/public/assets/images/Events page.mp4
+/public/assets/images/AI-Portland.mp4
+/public/assets/images/my-dw-full-manage-.png
+/public/assets/images/my-dw-manage-top.png
+/public/assets/images/my-dw-orders.png
+/public/assets/images/search-lo-fi.png
+/public/assets/images/ai-portland-crowd-old.jpg
+/public/assets/images/sequoia.png
+/public/assets/images/sequoia-graphic.png
+/public/assets/images/charging-mouse.png
+/public/assets/images/iphone.png
+/public/assets/images/search-home.webm
+/public/assets/images/search-home.gif
+/public/assets/images/search-home-once.gif
+/public/assets/images/_placeholder-phone-screen.jpg
+/public/assets/images/coming-soon-text.png
+/public/assets/images/favicon.png
+/public/assets/doodles/placeholders/

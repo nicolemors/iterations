@@ -1,0 +1,13 @@
+.label {
+  font-family: var(--font-sans);
+  font-size: var(--text-chapter-size);
+  line-height: var(--text-chapter-line);
+  letter-spacing: var(--text-chapter-tracking);
+  font-weight: var(--text-chapter-weight);
+  text-transform: uppercase;
+  color: var(--color-black);
+}
+
+.onDark {
+  color: var(--color-white);
+}
