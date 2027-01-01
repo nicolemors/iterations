@@ -1,0 +1,37 @@
+/* Wider than the reading column (like a featured image), capped so the two
+   screens stay a comfortable size; both share the same edges. */
+.flow {
+  margin: 2.5em min(0px, calc(50% - 380px));
+}
+
+.label {
+  margin: 0 0 0.6rem;
+  font-family: var(--font-sans);
+  font-size: var(--text-link-size);
+  line-height: var(--text-link-line);
+  color: rgba(23, 23, 23, 0.55);
+}
+
+.shot,
+.video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* The video's window has rounded corners on a black field; clipping at the
+   window's own radius hides the black. */
+.video {
+  max-width: none !important; /* LoopingVideo caps at its intrinsic width; the figure sets the size */
+  border-radius: 10px;
+}
+
+/* The note sits in the gap between the two screens, its arrows reaching up
+   to Notion and down to the events page. */
+.note {
+  display: block;
+  width: min(340px, 60%);
+  height: auto;
+  margin: 0.75rem auto 0.25rem;
+  translate: 8% 0;
+}

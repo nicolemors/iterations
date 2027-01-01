@@ -1,0 +1,516 @@
+/* Hand-drawn margin doodles and notes on the homepage — Figma 491:9425.
+   The Figma frame annotates a screenshot of this page taken ~1470px wide and
+   shrunk to 1173px, so its coordinates are scaled back up by 1.253. SVG
+   doodles keep Figma's own px inside and scale as a whole; note text is sized
+   in real px. Each placement class is relative to the element named in its
+   comment, which sets position: relative. Margin doodles are clamped to stay
+   8px inside the viewport; "(100vw - 100%) / 2" is the anchor's distance from
+   the viewport edge when the anchor is centred. */
+
+.doodle,
+.note {
+  display: none;
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+
+/* Below this there's no room beside the content, so they're left out. */
+@media (min-width: 960px) {
+  .doodle,
+  .note {
+    display: block;
+  }
+}
+
+/* Every animation waits until its doodle has scrolled into view. */
+.doodle:not([data-playing]),
+.doodle:not([data-playing]) *,
+.note:not([data-playing]) * {
+  animation-play-state: paused;
+}
+
+.doodle img {
+  position: absolute;
+  display: block;
+  max-width: none;
+}
+
+/* ---------- Margin notes ---------- */
+
+.note {
+  font-family: var(--font-hand);
+  font-size: 30px; /* Figma Hand 15px */
+  line-height: 26.3px;
+  color: var(--color-black);
+  white-space: nowrap;
+  /* Placement classes put the note's centre on the anchor point, then rotate. */
+  translate: -50% -50%;
+}
+
+.noteLine {
+  display: block;
+}
+
+.word {
+  animation-name: wordIn;
+  animation-fill-mode: both;
+}
+
+@keyframes wordIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+/* ChapterNow intro copy column. Narrower screens have no left margin, so
+   it sits beside the "See my work" button instead. */
+.atLithia {
+  left: 270px;
+  top: calc(100% - 22px);
+  font-size: 24px; /* Figma Hand 12px */
+  line-height: 21.3px;
+  rotate: -12.86deg;
+}
+
+/* Sequoia teaser image. Narrower screens have no right margin, so it sits
+   just above the image's top-right corner instead. */
+.atSequoia {
+  left: calc(100% - 110px);
+  top: -34px;
+  rotate: 6.85deg;
+}
+
+@media (min-width: 1400px) {
+  /* Out in the left margin, beside "Lithia & Driveway". */
+  .atLithia {
+    left: -88px;
+    top: 120px;
+  }
+}
+@media (min-width: 1440px) {
+  /* Past the teaser's right edge, level with its heading (1.25rem below the image). */
+  .atSequoia {
+    left: calc(100% + 92px);
+    top: calc(100% + 1.25rem + 56px);
+  }
+}
+
+/* ChapterAlsoNow inner column: flanking the button and robot, in white on black. */
+.atAipdxLeft,
+.atAipdxRight {
+  color: var(--color-white);
+}
+.atAipdxLeft {
+  left: max(calc(50% - 461px), calc(165px - (100vw - 100%) / 2));
+  top: calc(100% - 156px);
+  text-align: center;
+  rotate: -4.39deg;
+}
+.atAipdxRight {
+  left: min(calc(50% + 417px), calc(100% + (100vw - 100%) / 2 - 185px));
+  top: calc(100% - 184px);
+  rotate: 3.03deg;
+}
+
+/* Airship "See some of my Airship work" link: in the space under the column. */
+.atMaking {
+  /* Pulled right on narrower screens to keep it on screen. */
+  left: max(152px, calc(210px - max(var(--gutter), (100vw - 1040px) / 2)));
+  top: 141px;
+  text-align: center;
+  rotate: -4.39deg;
+}
+
+/* Less room before Chapter 05 on narrower screens: smaller and tucked closer to the link. */
+@media (max-width: 1279px) {
+  .atMaking {
+    top: 88px;
+    font-size: 26px;
+    line-height: 23px;
+  }
+}
+
+/* ---------- Drawings ---------- */
+
+.shelf,
+.stack,
+.dog {
+  scale: 1.253;
+  transform-origin: bottom left;
+}
+
+@keyframes boil {
+  0% { transform: rotate(0deg); }
+  1.25% { transform: rotate(-0.097deg); }
+  2.97% { transform: rotate(0.004deg); }
+  5.28% { transform: rotate(0.098deg); }
+  7.43% { transform: rotate(-0.131deg); }
+  10.1% { transform: rotate(-0.062deg); }
+  11.67% { transform: rotate(0.044deg); }
+  13.87% { transform: rotate(0.055deg); }
+  15.42% { transform: rotate(0.045deg); }
+  16.82% { transform: rotate(-0.092deg); }
+  18.37% { transform: rotate(0.006deg); }
+  20.42% { transform: rotate(-0.044deg); }
+  21.87% { transform: rotate(0.093deg); }
+  23.23% { transform: rotate(0.145deg); }
+  25.95% { transform: rotate(0.026deg); }
+  27.75% { transform: rotate(0.181deg); }
+  29.48% { transform: rotate(-0.162deg); }
+  31.45% { transform: rotate(-0.039deg); }
+  33.33% { transform: rotate(-0.127deg); }
+  35.17% { transform: rotate(0.048deg); }
+  36.63% { transform: rotate(0.023deg); }
+  39.4% { transform: rotate(0.072deg); }
+  40.8% { transform: rotate(0.159deg); }
+  42.37% { transform: rotate(0.168deg); }
+  44.05% { transform: rotate(-0.118deg); }
+  46.02% { transform: rotate(0.063deg); }
+  47.82% { transform: rotate(0.06deg); }
+  49.17% { transform: rotate(-0.062deg); }
+  51.77% { transform: rotate(0.13deg); }
+  53.32% { transform: rotate(0.16deg); }
+  54.87% { transform: rotate(-0.14deg); }
+  57.32% { transform: rotate(-0.164deg); }
+  58.68% { transform: rotate(-0.167deg); }
+  61.05% { transform: rotate(-0.155deg); }
+  63.6% { transform: rotate(-0.113deg); }
+  66.32% { transform: rotate(0.13deg); }
+  68.47% { transform: rotate(0.089deg); }
+  71.12% { transform: rotate(-0.052deg); }
+  72.97% { transform: rotate(0.168deg); }
+  74.65% { transform: rotate(-0.134deg); }
+  77.28% { transform: rotate(-0.078deg); }
+  79.0% { transform: rotate(0.127deg); }
+  81.1% { transform: rotate(-0.105deg); }
+  82.7% { transform: rotate(0.162deg); }
+  84.62% { transform: rotate(0.051deg); }
+  87.37% { transform: rotate(0.115deg); }
+  89.58% { transform: rotate(-0.08deg); }
+  90.92% { transform: rotate(-0.108deg); }
+  92.7% { transform: rotate(0.164deg); }
+  95.48% { transform: rotate(-0.047deg); }
+  96.93% { transform: rotate(0.077deg); }
+  100% { transform: rotate(0deg); }
+}
+
+/* Hero: resting on the green band's bottom edge, left of the intro copy. */
+.atHeroShelf {
+  left: max(calc(50% - 553px), 8px);
+  bottom: 0;
+}
+
+.shelf {
+  width: 188.53px;
+  height: 120px;
+  animation: boil 6s linear infinite;
+}
+
+.shelfLine,
+.shelfBooks,
+.slantBox,
+.slantBook {
+  position: absolute;
+}
+
+.shelfLine {
+  left: 0;
+  top: 105.69px;
+  width: 188.531px;
+  height: 14.312px;
+}
+.shelfLine img {
+  left: -0.87%;
+  top: -7.89%;
+  width: calc(100% + 0.87% + 0.61%);
+  height: calc(100% + 7.89% + 9.93%);
+}
+
+.shelfBooks {
+  left: 17.07px;
+  top: 0;
+  width: 89.094px;
+  height: 106.788px;
+}
+.shelfBooks img {
+  left: -1.9%;
+  top: -1.75%;
+  width: calc(100% + 1.9% + 2.24%);
+  height: calc(100% + 1.75%);
+}
+
+.slantBox {
+  left: 104.9px;
+  top: 7px;
+  width: 69.06px;
+  height: 103.735px;
+}
+
+/* Figma lays the leaning book out rotated about its centre but animates it
+   about its bottom-right corner; the fixed translate reconciles the two, so
+   the start pose matches the design exactly. */
+.slantBook {
+  left: 12.049px;
+  top: 4.314px;
+  width: 44.962px;
+  height: 95.108px;
+  transform-origin: 76.098% 95.123%;
+  transform: translate(-12.074px, 1.574px) rotate(2.01deg);
+  animation: bookFalls 179ms linear(0.000, 0.082, 0.262, 0.468, 0.656, 0.807, 0.916, 0.987, 1.026, 1.043, 1.046, 1.040, 1.031, 1.022, 1.014, 1.007, 1.003, 1.000, 0.999, 0.998, 0.998, 0.998, 0.999, 0.999, 1) 446ms both;
+}
+.slantBook img {
+  left: -2.31%;
+  top: -2.09%;
+  width: calc(100% + 2.31% + 0.84%);
+  height: calc(100% + 2.09% + 1.3%);
+}
+
+@keyframes bookFalls {
+  from {
+    transform: translate(-12.074px, 1.574px) rotate(15.729deg);
+  }
+  to {
+    transform: translate(-12.074px, 1.574px) rotate(2.01deg);
+  }
+}
+
+/* ChapterBeforeEarlierWriting section: on the footer's top edge, left margin. */
+.atStack {
+  left: max(calc(var(--gutter) - 112px), calc(8px - (100vw - 100%) / 2));
+  bottom: -18px;
+}
+
+.stack {
+  width: 111px;
+  height: 85.935px;
+  animation: boil 6s linear infinite;
+}
+.stack img {
+  left: -0.83%;
+  top: -1.1%;
+  width: calc(100% + 0.83%);
+  height: calc(100% + 1.1% + 1.51%);
+}
+
+/* ChapterBeforeEarlierWriting section: on the footer's top edge, right side. */
+.atDog {
+  left: min(calc(var(--gutter) + 816px), calc(100% + (100vw - 100%) / 2 - 250px));
+  bottom: -28px;
+}
+
+.dog {
+  width: 192.955px;
+  height: 91.619px;
+}
+
+.dog img {
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.dogBody {
+  position: absolute;
+  left: 13.41px;
+  top: 0.4px;
+  width: 169.991px;
+  height: 90.931px;
+  transform-origin: 56% 100%;
+  animation: breathe 6s ease-in-out infinite;
+}
+
+@keyframes breathe {
+  0%, 45%, 94.17%, 100% {
+    transform: scale(1, 1);
+  }
+  20.83% {
+    transform: scale(1.008, 1.025);
+  }
+  68.33% {
+    transform: scale(1.009, 1.028);
+  }
+}
+
+.dogPart {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.dogPart > div {
+  position: relative;
+  flex: none;
+  rotate: 1.72deg;
+}
+.dogPart > div > div,
+.tootFrame > div {
+  position: absolute;
+}
+
+.toot {
+  position: absolute;
+  left: 165.44px;
+  top: 39.85px;
+  width: 26.465px;
+  height: 17.767px;
+  transform-origin: 0% 65%;
+  animation: tootDrift 6s ease-in-out infinite;
+}
+
+.tootFrame {
+  position: absolute;
+  left: 0.249px;
+  top: 0.385px;
+  width: 25.967px;
+  height: 16.997px;
+  overflow: clip;
+  rotate: 1.72deg;
+  animation: tootFade 6s ease-in-out infinite;
+}
+
+@keyframes tootDrift {
+  0% { transform: translate(0, 0) scale(0.65); }
+  15% { transform: translate(10.387px, -4.721px) scale(1.2); }
+  52% { transform: translate(0, 0) scale(0.45); }
+  55% { transform: translate(0.944px, -0.472px) scale(0.65); }
+  69.17% { transform: translate(12.275px, -6.138px) scale(1.25); }
+  95.83% { transform: translate(0, 0) scale(0.45); }
+  100% { transform: translate(0, 0) scale(0.65); }
+}
+
+@keyframes tootFade {
+  0% { opacity: 0.45; }
+  3.67% { opacity: 0.7; }
+  15%, 52% { opacity: 0; }
+  55% { opacity: 0.7; }
+  69.17%, 95.83% { opacity: 0; }
+  100% { opacity: 0.45; }
+}
+
+/* Each z rises and fades on a 3s breath, a little out of step with the others. */
+.snore {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-hand);
+  line-height: normal;
+  color: var(--color-black);
+  rotate: 11.72deg;
+  animation: snore 3s ease-in-out infinite;
+}
+.snore:nth-of-type(2) {
+  animation-delay: -0.25s;
+}
+.snore:nth-of-type(3) {
+  animation-delay: -0.65s;
+}
+
+@keyframes snore {
+  0%, 100% {
+    opacity: 0.16;
+    transform: translate(0, 0);
+  }
+  50% {
+    opacity: 0.74;
+    transform: translate(-1.416px, -3.777px);
+  }
+}
+
+/* ---------- Gary's head (Figma 505:20226) ----------
+   Figma's frame is 108.4 x 112.45, tilted 8.56deg, with the drawing
+   bleeding just past its edges. The 6s line-boil is Figma's own rotate
+   track (radians converted to degrees), about the head's centre, on top
+   of the static tilt. */
+
+.gary {
+  width: 108.4px;
+  height: 112.45px;
+  rotate: 8.56deg;
+  animation: garyBoil 6s linear infinite;
+}
+.gary img {
+  left: -0.55%;
+  top: -0.58%;
+  width: calc(100% + 0.55% + 0.96%);
+  height: calc(100% + 0.58% + 0.54%);
+}
+
+@keyframes garyBoil {
+  0% { transform: rotate(0.000deg); }
+  1.25% { transform: rotate(-0.582deg); }
+  2.97% { transform: rotate(0.025deg); }
+  5.28% { transform: rotate(0.586deg); }
+  7.43% { transform: rotate(-0.785deg); }
+  10.1% { transform: rotate(-0.371deg); }
+  11.67% { transform: rotate(0.262deg); }
+  13.87% { transform: rotate(0.329deg); }
+  15.42% { transform: rotate(0.267deg); }
+  16.82% { transform: rotate(-0.554deg); }
+  18.37% { transform: rotate(0.037deg); }
+  20.42% { transform: rotate(-0.262deg); }
+  21.87% { transform: rotate(0.556deg); }
+  23.23% { transform: rotate(0.870deg); }
+  25.95% { transform: rotate(0.157deg); }
+  27.75% { transform: rotate(1.087deg); }
+  29.48% { transform: rotate(-0.972deg); }
+  31.45% { transform: rotate(-0.233deg); }
+  33.33% { transform: rotate(-0.760deg); }
+  35.17% { transform: rotate(0.288deg); }
+  36.63% { transform: rotate(0.139deg); }
+  39.4% { transform: rotate(0.432deg); }
+  40.8% { transform: rotate(0.953deg); }
+  42.37% { transform: rotate(1.009deg); }
+  44.05% { transform: rotate(-0.710deg); }
+  46.02% { transform: rotate(0.377deg); }
+  47.82% { transform: rotate(0.359deg); }
+  49.17% { transform: rotate(-0.372deg); }
+  51.77% { transform: rotate(0.783deg); }
+  53.32% { transform: rotate(0.959deg); }
+  54.87% { transform: rotate(-0.841deg); }
+  57.32% { transform: rotate(-0.985deg); }
+  58.68% { transform: rotate(-1.001deg); }
+  61.05% { transform: rotate(-0.933deg); }
+  63.6% { transform: rotate(-0.676deg); }
+  66.32% { transform: rotate(0.777deg); }
+  68.47% { transform: rotate(0.535deg); }
+  71.12% { transform: rotate(-0.315deg); }
+  72.97% { transform: rotate(1.007deg); }
+  74.65% { transform: rotate(-0.804deg); }
+  77.28% { transform: rotate(-0.471deg); }
+  79% { transform: rotate(0.762deg); }
+  81.1% { transform: rotate(-0.629deg); }
+  82.7% { transform: rotate(0.975deg); }
+  84.62% { transform: rotate(0.303deg); }
+  87.37% { transform: rotate(0.692deg); }
+  89.58% { transform: rotate(-0.478deg); }
+  90.92% { transform: rotate(-0.645deg); }
+  92.7% { transform: rotate(0.987deg); }
+  95.48% { transform: rotate(-0.284deg); }
+  96.93% { transform: rotate(0.464deg); }
+  100% { transform: rotate(0.000deg); }
+}
+
+/* ClosingCta copy column: right of the contact links, level with "Let's make something good." */
+.atFooterGary {
+  /* A touch smaller than his Figma size (108.4 × 112.45), here only. */
+  width: 92px;
+  height: 95.45px;
+  left: 380px; /* tilted, his outline lands 372px into the column, as in Figma */
+  bottom: -10px; /* centred on the CTA heading + links */
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .doodle,
+  .doodle *,
+  .note * {
+    animation: none !important;
+  }
+  .snore {
+    opacity: 0.6;
+  }
+}

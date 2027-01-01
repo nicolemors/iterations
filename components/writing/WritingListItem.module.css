@@ -1,0 +1,49 @@
+.item {
+  position: relative; /* anchors the hand-drawn rule */
+}
+
+.link {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 1.5rem;
+  padding: 1.25rem 0;
+  text-decoration: none;
+  color: var(--color-black);
+}
+.link:hover .title {
+  color: var(--color-coral);
+}
+
+.title {
+  composes: textDek from "../../styles/type.module.css";
+  transition: color 0.15s ease;
+}
+
+.meta {
+  composes: headingChapter from "../../styles/type.module.css";
+  white-space: nowrap;
+}
+
+/* Too narrow for title and meta side by side: meta goes under the title. */
+@media (max-width: 600px) {
+  .link {
+    flex-direction: column;
+    gap: 0.375rem;
+  }
+  .meta {
+    white-space: normal;
+  }
+}
+
+/* Drawn at its own length (600–674px), so it runs on past the row's right
+   edge; the parent sets --rule-overhang to how far it may go. */
+.rule {
+  position: absolute;
+  left: var(--rule-dx, 0);
+  bottom: -1px; /* centred on the row's bottom edge */
+  height: 2px;
+  display: block;
+  max-width: calc(100% + var(--rule-overhang, 0px) - var(--rule-dx, 0px));
+  pointer-events: none;
+}

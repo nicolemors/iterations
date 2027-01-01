@@ -1,0 +1,49 @@
+.article {
+  max-width: var(--content-max-width);
+  margin: 0 auto;
+  padding: clamp(2.5rem, 6vw, 4rem) var(--gutter) clamp(3rem, 6vw, 5rem);
+}
+
+.header {
+  max-width: 68ch;
+  margin-bottom: clamp(2rem, 5vw, 3rem);
+}
+
+.eyebrow {
+  composes: headingChapter from "../../../styles/type.module.css";
+  margin-bottom: 0.75rem;
+}
+
+.heading {
+  composes: headingSection from "../../../styles/type.module.css";
+  margin-bottom: 0.5em;
+}
+
+.summary {
+  composes: textLarge from "../../../styles/type.module.css";
+}
+
+.meta {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 1.5rem;
+  margin: 2rem 0 0;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(23, 23, 23, 0.1);
+}
+
+.meta dt {
+  font-family: var(--font-sans);
+  font-weight: var(--text-chapter-weight);
+  font-size: var(--text-chapter-size);
+  line-height: var(--text-chapter-line);
+  letter-spacing: var(--text-chapter-tracking);
+  text-transform: uppercase;
+  margin-bottom: 0.3em;
+}
+
+.meta dd {
+  margin: 0;
+  font-size: var(--text-body-size);
+  line-height: var(--text-body-line);
+}

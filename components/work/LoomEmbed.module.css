@@ -1,0 +1,20 @@
+/* Set like the case study's own section headings, with the player a little
+   wider than the reading column (like a featured image). */
+.heading {
+  margin: 2.2em 0 0.6em; /* the same spacing as the case study's headings (blocks.module.css .heading2) */
+}
+
+.frame {
+  margin-inline: min(0px, calc(50% - 380px));
+  aspect-ratio: 16 / 9;
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--color-black);
+}
+
+.frame iframe {
+  display: block;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}

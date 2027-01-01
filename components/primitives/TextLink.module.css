@@ -1,0 +1,13 @@
+.link {
+  font-family: var(--font-sans);
+  font-size: var(--text-link-size);
+  line-height: var(--text-link-line);
+  font-weight: var(--text-link-weight);
+  color: var(--color-coral);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.link:hover {
+  color: #e85659;
+}

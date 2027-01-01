@@ -1,0 +1,71 @@
+.section {
+  background: var(--color-pink);
+  color: var(--color-black);
+  padding: clamp(3rem, 7vw, 5rem) var(--gutter);
+}
+
+.grid {
+  max-width: calc(var(--layout-max-width) - 2 * var(--gutter));
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(200px, 380px) 1fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+}
+
+.copy {
+  position: relative; /* anchors an optional margin doodle */
+}
+
+.portrait {
+  width: 100%;
+  height: auto;
+  border-radius: 12px;
+  display: block;
+}
+
+.heading {
+  margin-top: 0.5em;
+}
+
+.body {
+  margin-top: 0.75em;
+}
+
+.ctaHeading {
+  margin-top: 2rem;
+}
+
+.contacts {
+  margin-top: 0.75rem;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.75rem 1.5rem;
+}
+
+.contacts a {
+  font-family: var(--font-serif);
+  font-size: var(--text-body-size);
+}
+
+/* Contact links and phrase links inside the body copy share one style. */
+.contacts a,
+.body a {
+  color: var(--color-black);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.contacts a:hover,
+.body a:hover {
+  color: var(--color-coral);
+}
+
+@media (max-width: 700px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  .portrait {
+    max-width: 260px;
+  }
+}

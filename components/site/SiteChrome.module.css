@@ -1,0 +1,24 @@
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  /* Full-bleed bands use 100vw, which counts the scrollbar on some systems. */
+  overflow-x: clip;
+}
+
+.footer {
+  position: relative; /* anchors .footerEdge */
+  margin-top: auto;
+  padding-top: var(--footer-gap);
+}
+
+/* Zero-height strip along the pink band's top edge, painted over the band. */
+.footerEdge {
+  position: absolute;
+  top: var(--footer-gap);
+  left: 0;
+  right: 0;
+  height: 0;
+  z-index: 1;
+  pointer-events: none;
+}

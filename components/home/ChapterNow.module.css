@@ -1,0 +1,118 @@
+.section {
+  --section-pad-top: clamp(2.5rem, 4vw, 3.25rem);
+  background: var(--color-white);
+  color: var(--color-black);
+  padding: var(--section-pad-top) var(--gutter) clamp(2rem, 5vw, 3rem);
+  max-width: var(--layout-max-width);
+  margin: 0 auto;
+}
+
+/* 7/5 split: copy left, phone centered in the right column (~72% across at 1440). */
+.intro {
+  display: grid;
+  grid-template-columns: 7fr 5fr;
+  gap: clamp(2rem, 4vw, 3rem);
+  align-items: start;
+}
+
+/* Copy column; capped so the paragraph stays clear of the phone. */
+.intro > div:first-child {
+  max-width: 670px;
+}
+
+.heading {
+  margin-top: 0.5em;
+}
+
+.dek {
+  margin-top: 0.6em;
+}
+
+.body {
+  margin-top: 1em;
+}
+
+.cta {
+  margin-top: 1.25rem;
+}
+
+/* The drop shadow follows the frame's rounded corners. */
+.phone {
+  --phone-width: 300px;
+  width: min(100%, var(--phone-width));
+  margin-inline: auto;
+  filter: drop-shadow(0 2.5px 3.76px rgba(0, 0, 0, 0.05)) drop-shadow(0 15px 15px rgba(0, 0, 0, 0.08));
+}
+
+.phone img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* Pull the phone up past this section's top padding so about 11% of it
+   (65px of a 576px-tall phone) sits in the hero; CHAPTER 01 then lines up
+   near the phone's upper third. The overlap stays inside the hero's bottom
+   padding, clear of its copy. */
+@media (min-width: 901px) {
+  .intro > div:last-child {
+    position: relative;
+    z-index: 1;
+    margin-top: calc(-1 * var(--section-pad-top) - 65px);
+  }
+}
+
+@media (max-width: 900px) {
+  .intro {
+    grid-template-columns: 1fr;
+  }
+  .intro > div:last-child {
+    order: -1;
+    max-width: 240px;
+    margin: 0 auto;
+  }
+}
+
+.teasers {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: var(--three-up-gap);
+  margin-top: clamp(3rem, 7vw, 5rem);
+}
+
+.teaser {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+}
+
+.teaserImage,
+.teaserImageStatic {
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+/* Anchors the Sequoia margin note. */
+.teaserMedia {
+  position: relative;
+}
+
+.teaserHeading {
+  margin-top: 1.25rem;
+}
+
+.teaserBody {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1.5rem;
+}
+
+@media (max-width: 900px) {
+  .teasers {
+    grid-template-columns: 1fr;
+    max-width: 28rem;
+    margin-inline: auto;
+  }
+}

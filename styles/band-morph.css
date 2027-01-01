@@ -1,0 +1,67 @@
+/* The green band morph between the homepage hero and a page header — see
+   components/primitives/BandMorph.tsx. These pseudo-elements only exist
+   during a navigation tagged "band-morph". */
+
+:root {
+  --band-morph-duration: 450ms;
+  --band-morph-ease: cubic-bezier(0.65, 0, 0.35, 1);
+}
+
+::view-transition-group(.band-morph-band),
+::view-transition-group(.band-morph-eyebrow),
+::view-transition-group(.band-morph-wordmark) {
+  animation-duration: var(--band-morph-duration);
+  animation-timing-function: var(--band-morph-ease);
+}
+
+/* The band keeps its full width and closes up from the bottom like a
+   blind. The group itself is painted green, so it stays solid while the
+   snapshots swap: the hero's (with its copy) fades out quickly, the
+   header's fades in. Both are pinned to the top at their natural size,
+   cropped by the group rather than squashed. */
+::view-transition-group(.band-morph-band) {
+  overflow: clip;
+  background: var(--color-green);
+}
+::view-transition-old(.band-morph-band),
+::view-transition-new(.band-morph-band) {
+  height: 100%;
+  object-fit: none;
+  object-position: top;
+  mix-blend-mode: normal;
+}
+::view-transition-old(.band-morph-band) {
+  animation: var(--band-morph-duration) var(--band-morph-ease) both band-morph-fade-out;
+}
+::view-transition-new(.band-morph-band) {
+  animation: var(--band-morph-duration) var(--band-morph-ease) both band-morph-fade-in;
+}
+/* The hero's copy is gone by 40%; the header fades in over the last 40%. */
+@keyframes band-morph-fade-out {
+  40%,
+  to {
+    opacity: 0;
+  }
+}
+@keyframes band-morph-fade-in {
+  from,
+  60% {
+    opacity: 0;
+  }
+}
+
+/* "Iterations of" and the wordmark glide (and scale) into the header's. */
+::view-transition-old(.band-morph-eyebrow),
+::view-transition-new(.band-morph-eyebrow),
+::view-transition-old(.band-morph-wordmark),
+::view-transition-new(.band-morph-wordmark) {
+  animation-duration: var(--band-morph-duration);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
+  }
+}
